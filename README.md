@@ -5,172 +5,108 @@
 <h1 align="center">Meridian</h1>
 
 <p align="center">
-  <strong>Vessel Management System (VMS) for maritime logistics</strong> &mdash; real-time container
-  visibility &amp; vessel emissions for small and regional carriers.<br>
-  See every container, know every ETA, and prove every tonne of CO&#8322; &mdash; in one system.
+  A vessel, container and voyage management system for small and regional shipping carriers.
 </p>
 
 <p align="center">
-  License: <strong>AGPL-3.0</strong> &nbsp;|&nbsp; Status: <strong>Phase 0 &mdash; scaffolding</strong>
+  <a href="https://github.com/Arjouan/Meridian/actions/workflows/ci.yml"><img src="https://github.com/Arjouan/Meridian/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
 </p>
 
----
+<p align="center">
+  <img src="docs/images/containers.webp" alt="Containers page: a table with each container's ISO number, type, owner, status, vessel and port" width="100%">
+</p>
 
-## What is this?
+I build Meridian on my own, from the database schema to the web pages. The core is working: you can
+manage a fleet, its ports, its containers and its voyages through a documented API. Container
+tracking is next.
 
-A maritime & container-logistics platform that models a fleet as vessels, containers, ports, and
-voyages, tracks each container's journey in real time, flags vessel certificates before they
-expire, and estimates CO&#8322; per voyage and per container. Built to be modern, fast, map-first,
-open-source, and self-hostable.
+## What works today
 
-## Why this project
+- **Vessels, ports, containers and voyages:** create, read, update and delete each one through the REST API.
+- **Voyages with ordered port calls:** a voyage and all its stops are saved in one request.
+- **Checked input:** requests are validated, and a container that points to an unknown vessel or port gets a clear 400 error.
+- **Web pages:** four read-only lists, served live from the API.
+- **API documentation:** generated with OpenAPI, at `/docs`.
+- **Tests and CI:** 22 unit tests on the service layer. Every pull request is linted, tested and built.
 
-Logistics — and maritime shipping in particular — is a genuine personal interest of mine: the scale
-of global trade, how much of it funnels through a small number of critical ports and choke points,
-and how much real complexity (tracking, compliance, emissions accounting) hides behind something as
-simple-sounding as "the ship arrives Tuesday." Building a real vessel/container tracking system was
-a way to pair that interest in the logistics domain with a serious, self-directed learning project.
+## What comes next
 
-It's also deliberately ambitious on the technical side on purpose: geospatial data (PostGIS),
-time-series tracking (TimescaleDB), a proper NestJS/Prisma backend, and a Next.js frontend with a
-live map — stack choices picked specifically because they don't come up in typical coursework, and
-because they're closer to what a real logistics platform runs in production.
+| Step | Status |
+|---|---|
+| Container tracking: movement history and current position | Next |
+| Detail pages, live map and a public "track my container" page | Planned |
+| Certificate and survey expiry alerts | Planned |
+| CO₂ estimates per voyage and per container | Planned |
+| Login, roles and separate data for each carrier | Planned |
 
-Beyond the learning value, the goal is for this to become a genuine portfolio centrepiece: something
-that models an operations problem the way it actually behaves, not another todo-list clone. If it
-clears that bar, there's a real path for it to grow into an actual self-hostable product for small
-and regional carriers who are underserved by expensive enterprise logistics software.
-
-See [`ROADMAP.md`](ROADMAP.md) for the plan, [`CHANGELOG.md`](CHANGELOG.md) for progress, and
-[`docs/`](docs/) for the full launch plan.
-
-## Highlights
-
-- **Live map** of vessels, ports, and container positions (MapLibre + PostGIS)
-- **Container tracking** — a full, timestamped movement history and derived current status
-- **Certificates & surveys** — automatic due/overdue alerts (scheduled jobs)
-- **Emissions** — per-voyage and per-container CO&#8322; accounting and compliance reports
-- **Public "track my container" page** and a documented REST API
+The full plan is in [`ROADMAP.md`](ROADMAP.md), and finished work is in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## Tech stack
 
-| Layer | Choice |
+| Layer | In use |
 |---|---|
-| Backend | TypeScript + **NestJS** (REST + OpenAPI) |
-| Database | **PostgreSQL** + **PostGIS** (geo) + **TimescaleDB** (tracking time-series) + **pgRouting** (routes) |
-| ORM | **Prisma** (+ raw SQL for spatial/time-series) |
-| Frontend | **Next.js** + React + **Tailwind CSS** + shadcn/ui |
-| Maps | **MapLibre GL JS** |
-| Jobs / realtime | **BullMQ** + **Redis**, WebSockets, MQTT (AIS ingestion, later) |
-| Infra | **Docker Compose**, GitHub Actions |
+| API | TypeScript, NestJS, OpenAPI |
+| Database | PostgreSQL 16, Prisma |
+| Web | Next.js, React, Tailwind CSS |
+| Tests | Jest |
+| Tooling | npm workspaces, Docker Compose, GitHub Actions |
 
-## Getting started
+PostGIS and Redis already start with Docker Compose, ready for the map and the scheduled alerts.
+The app doesn't use them yet.
 
-> The commands below describe the intended Phase 0/1 workflow. The scaffold is being built out;
-> follow [`ROADMAP.md`](ROADMAP.md) for what's implemented so far.
+## Run it locally
 
-### Prerequisites
-
-- [Node.js](https://nodejs.org) 20+ (LTS)
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) (WSL2 backend on Windows)
-- [Git](https://git-scm.com)
-
-### Run locally
+You need [Node.js](https://nodejs.org) 20 or later, [Docker](https://www.docker.com/products/docker-desktop/) and [Git](https://git-scm.com).
 
 ```bash
-git clone <your-repo-url> && cd <repo>
-cp .env.example .env         # then edit values as needed
-docker compose up -d         # PostgreSQL + PostGIS, Redis
+git clone https://github.com/Arjouan/Meridian.git
+cd Meridian
+cp .env.example .env
+docker compose up -d
 npm install
-npm run db:migrate           # once Prisma is set up
-npm run dev                  # API + web
+npm run db:generate
+npm run db:migrate
+npm run db:seed
+npm run dev
 ```
 
-- Web: http://localhost:3000
-- API: http://localhost:3001
-- API docs (OpenAPI): http://localhost:3001/docs
+| | Address |
+|---|---|
+| Web | http://localhost:3000 |
+| API | http://localhost:3001 |
+| API documentation | http://localhost:3001/docs |
+
+Prefer not to use a terminal? Double-click `Launch Meridian` (`.command` on macOS, `.bat` on Windows).
+It does the setup the first time, then starts the app.
+
+Run the tests with `npm test`.
 
 ## Project structure
 
 ```
-.
-├─ apps/
-│  ├─ api/             # NestJS backend (REST + OpenAPI, health, Prisma)
-│  └─ web/             # Next.js frontend (landing page, map/dashboards later)
-├─ packages/
-│  └─ shared/          # shared TypeScript types
-├─ prisma/             # schema.prisma (+ migrations)
-├─ docker/             # DB init scripts (PostGIS)
-├─ assets/             # shared brand asset used by this README
-├─ brand/              # Meridian identity: logo, brand guide
-├─ docs/               # architecture, tech stack, getting started, launch plan
-├─ .github/workflows/  # CI
-├─ docker-compose.yml  # PostgreSQL/PostGIS + Redis
-├─ ROADMAP.md
-├─ CHANGELOG.md
-└─ README.md
+apps/api          NestJS API: one module each for vessels, ports, containers and voyages
+apps/web          Next.js pages
+packages/shared   Shared TypeScript types
+prisma            Database schema, migrations and sample data
+docs              Architecture, setup and workflow guides
 ```
+
+## Why I'm building it
+
+Shipping moves most of what we buy, and a lot of complexity hides behind "the ship arrives
+Tuesday": where each container is, which certificates are about to expire, how much CO₂ a voyage
+emits. Large carriers have expensive software for this. I want to see how far a small, open and
+self-hosted system can go.
 
 ## Documentation
 
-**New here? Start with these:**
-- [`START-HERE.md`](START-HERE.md) — 30-second orientation (also for returning after a break).
-- [`INSTALL.md`](INSTALL.md) — exactly what to install (Windows-first).
-- [`docs/LEARNING.md`](docs/LEARNING.md) — never used these technologies? A gentle, ordered learning path with free resources.
-- [`docs/EXERCISES.md`](docs/EXERCISES.md) — learn by making small real changes to this project.
-- [`CONTRIBUTING.md`](CONTRIBUTING.md) — the branch → commit → PR workflow.
-- [`docs/GIT-GUIDE.md`](docs/GIT-GUIDE.md) — Git/GitHub good habits: branching, commit format, pushing, PRs.
-
-**Reference:**
-- [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) — configure and run locally.
-- [`docs/DEV-WORKFLOW.md`](docs/DEV-WORKFLOW.md) — test changes, compile, run tests, and **resume after a break**.
-- [`docs/YOUR-TURN.md`](docs/YOUR-TURN.md) — build Ports & Containers (guided exercise).
-- [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) — how it's connected + **why each technology was chosen**.
-- [`docs/TECH_STACK.md`](docs/TECH_STACK.md) — every technology, version, and role.
-- [`docs/MARKET-STUDY.md`](docs/MARKET-STUDY.md) — market size, drivers, competitors, impact & unique value (with sources).
-- [`docs/Launch-Plan.docx`](docs/) — the full product & go-to-market plan.
-
-## Scripts
-
-**Double-click launchers** (repo root) — the fastest way to run this day to day, no terminal
-required:
-- **`Launch Meridian`** — starts the database/cache, runs first-time setup automatically the very
-  first time, then starts the app and (on macOS) opens it in your browser.
-- **`Rebuild Meridian`** — regenerates the Prisma client and does a full production build. Not
-  needed for ordinary code edits (those hot-reload automatically while `Launch Meridian` is
-  running) — use this after editing `prisma/schema.prisma`, or to verify everything still compiles.
-- **`Stop Meridian`** — stops the database/cache containers. Close the `Launch Meridian` window (or
-  press Ctrl+C in it) to stop the dev servers themselves.
-
-Each comes as a `.command` (macOS/Linux) and `.bat` (Windows) — just double-click the one for your OS.
-
-One-liners in [`scripts/`](scripts/) (both PowerShell `.ps1` and Bash `.sh`), used under the hood by
-the launchers above and available directly from a terminal:
-
-| Task | Windows | macOS / Linux / WSL |
-|---|---|---|
-| First-time setup | `./scripts/setup.ps1` | `bash scripts/setup.sh` |
-| Compile everything | `./scripts/build.ps1` | `bash scripts/build.sh` |
-| Launch the project | `./scripts/dev.ps1` | `bash scripts/dev.sh` |
-
-## Brand
-
-**Meridian** — Vessel Management System (VMS). Navy + blue, line-art design system; logo and brand
-guide live under [`brand/meridian/`](brand/meridian/). Earlier naming candidates (VMS, PortFlow) and
-the original Meridian globe concept are kept for the record under
-[`docs/brand-exploration/`](docs/brand-exploration/).
-
-## Roadmap & changelog
-
-- **Roadmap:** [`ROADMAP.md`](ROADMAP.md) — the phased plan (Phase 0 → 8).
-- **Changelog:** [`CHANGELOG.md`](CHANGELOG.md) — updated with every meaningful change.
-
-Keeping both current is deliberate: it's free project marketing and portfolio evidence.
+- [Architecture](docs/ARCHITECTURE.md): how the parts connect, and why each technology was chosen
+- [Installation](INSTALL.md) and [getting started](docs/GETTING_STARTED.md)
+- [Development workflow](docs/DEV-WORKFLOW.md) and [contributing](CONTRIBUTING.md)
+- [Market study](docs/MARKET-STUDY.md): market size, competitors and sources
 
 ## License
 
-Licensed under the **GNU Affero General Public License v3.0** — see [`LICENSE`](LICENSE).
-
-You may use, study, modify, and self-host this software freely; if you run a modified version as a
-network service you must make your source available under the same license. The copyright holder
-may additionally offer commercial licenses.
+[AGPL-3.0](LICENSE). You can use, study, change and self-host Meridian freely. If you run a modified
+version as a network service, you must share its source under the same license. The copyright
+holder may also offer commercial licenses.
