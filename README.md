@@ -13,6 +13,10 @@
 </p>
 
 <p align="center">
+  <a href="https://arjouan.github.io/Meridian/">Try the read-only demo</a>, with sample data.
+</p>
+
+<p align="center">
   <img src="docs/images/containers.webp" alt="Containers page: a table with each container's ISO number, type, owner, status, vessel and port" width="100%">
 </p>
 

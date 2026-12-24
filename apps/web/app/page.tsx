@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { isDemo } from '@/lib/api';
 
 export default function Home() {
   return (
@@ -18,9 +19,9 @@ export default function Home() {
       </p>
       <h1 className="text-4xl font-extrabold tracking-tight text-navy">Meridian</h1>
       <p className="mt-3 max-w-xl text-lg text-slate-600">
-        Vessel Management System (VMS) for maritime logistics — real-time container visibility
-        &amp; vessel emissions for small and regional carriers. This is the Phase&nbsp;0 skeleton —
-        the map, tracking, and dashboards come next.
+        An open-source vessel, container and voyage management system for small and regional
+        shipping carriers. Vessels, ports, containers and voyages work today. Container tracking
+        comes next, then a live map.
       </p>
 
       <div className="mt-8 flex flex-wrap gap-3">
@@ -48,18 +49,29 @@ export default function Home() {
         >
           View voyages
         </Link>
-        <a
-          href="http://localhost:3001/docs"
-          className="rounded-lg bg-blue px-4 py-2 font-semibold text-white hover:bg-blue-deep"
-        >
-          API docs
-        </a>
-        <a
-          href="http://localhost:3001/health"
-          className="rounded-lg border border-slate-300 px-4 py-2 font-semibold text-navy hover:bg-slate-100"
-        >
-          API health
-        </a>
+        {isDemo ? (
+          <a
+            href="https://github.com/Arjouan/Meridian"
+            className="rounded-lg bg-blue px-4 py-2 font-semibold text-white hover:bg-blue-deep"
+          >
+            Source code
+          </a>
+        ) : (
+          <>
+            <a
+              href="http://localhost:3001/docs"
+              className="rounded-lg bg-blue px-4 py-2 font-semibold text-white hover:bg-blue-deep"
+            >
+              API docs
+            </a>
+            <a
+              href="http://localhost:3001/health"
+              className="rounded-lg border border-slate-300 px-4 py-2 font-semibold text-navy hover:bg-slate-100"
+            >
+              API health
+            </a>
+          </>
+        )}
       </div>
 
       <p className="mt-10 text-sm text-slate-500">

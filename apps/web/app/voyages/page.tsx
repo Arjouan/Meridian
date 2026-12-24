@@ -1,7 +1,7 @@
 import Link from 'next/link';
+import { getList, isDemo } from '@/lib/api';
 
 // A server component that fetches voyages from the API and lists them.
-export const dynamic = 'force-dynamic';
 
 // The shape of one voyage, as returned by GET /voyages (vessel & port calls are included).
 type Voyage = {
@@ -18,19 +18,8 @@ type Voyage = {
   }[];
 };
 
-async function getVoyages(): Promise<{ voyages: Voyage[]; error?: string }> {
-  const base = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
-  try {
-    const res = await fetch(`${base}/voyages`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`API responded ${res.status}`);
-    return { voyages: await res.json() };
-  } catch {
-    return { voyages: [], error: 'Could not reach the API. Is it running on :3001?' };
-  }
-}
-
 export default async function VoyagesPage() {
-  const { voyages, error } = await getVoyages();
+  const { items: voyages, error } = await getList<Voyage>('voyages');
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-12">
@@ -38,7 +27,7 @@ export default async function VoyagesPage() {
         &larr; Home
       </Link>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-navy">Voyages</h1>
-      <p className="mt-1 text-slate-600">Voyages and their port calls, served live from the API.</p>
+      <p className="mt-1 text-slate-600">Voyages and their port calls, {isDemo ? 'from the sample data' : 'served live from the API'}.</p>
 
       {error ? (
         <p className="mt-8 rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-800">
