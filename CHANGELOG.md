@@ -61,8 +61,11 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
   Homebrew, ran `Launch Meridian.command` end-to-end (DB up, migrate, seed, API + web dev servers),
   confirmed `/health`, `/vessels`, `/docs`, and the web app all respond correctly, `npm test`
   passes, and `Rebuild Meridian.command` builds cleanly alongside the running dev servers.
+- **Public demo:** `npm run build:demo --workspace @app/web` builds the web app as static pages with the sample
+  data (`prisma/sample-data.ts`, shared with the seed). `demo.yml` publishes it on GitHub Pages.
 
 ### Changed
+- The home page describes what works today instead of the Phase 0 skeleton.
 - Finalized the project identity: **Meridian**, tagline "Vessel Management System" (VMS),
   combining the Meridian name with the VMS wave/pennant logo mark. Updated `brand/meridian/`,
   `README.md`, `START-HERE.md`, and the web app's title/heading accordingly. Archived the

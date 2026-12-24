@@ -1,9 +1,7 @@
 import Link from 'next/link';
+import { getList, isDemo } from '@/lib/api';
 
 // A server component that fetches vessels from the API and lists them.
-// `force-dynamic` means it fetches fresh on every request (not at build time).
-export const dynamic = 'force-dynamic';
-
 type Vessel = {
   id: string;
   imo: string;
@@ -14,19 +12,8 @@ type Vessel = {
   status: string;
 };
 
-async function getVessels(): Promise<{ vessels: Vessel[]; error?: string }> {
-  const base = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
-  try {
-    const res = await fetch(`${base}/vessels`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`API responded ${res.status}`);
-    return { vessels: await res.json() };
-  } catch {
-    return { vessels: [], error: 'Could not reach the API. Is it running on :3001?' };
-  }
-}
-
 export default async function VesselsPage() {
-  const { vessels, error } = await getVessels();
+  const { items: vessels, error } = await getList<Vessel>('vessels');
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-12">
@@ -34,7 +21,7 @@ export default async function VesselsPage() {
         &larr; Home
       </Link>
       <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-navy">Vessels</h1>
-      <p className="mt-1 text-slate-600">The fleet, served live from the API.</p>
+      <p className="mt-1 text-slate-600">The fleet, {isDemo ? 'from the sample data' : 'served live from the API'}.</p>
 
       {error ? (
         <p className="mt-8 rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-800">
