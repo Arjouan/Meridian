@@ -1,4 +1,9 @@
-import { NotFoundException } from '@nestjs/common';
+import 'reflect-metadata';
+import { ConflictException, NotFoundException } from '@nestjs/common';
+import { Prisma } from '@prisma/client';
+import { validateSync } from 'class-validator';
+import { CreateVesselDto } from './dto/create-vessel.dto';
+import { passThrough, user } from '../history/history.fake';
 import { VesselsService } from './vessels.service';
 
 // A UNIT TEST: we test the service in isolation by giving it a FAKE Prisma client
@@ -14,14 +19,18 @@ describe('VesselsService', () => {
       update: jest.fn(),
       delete: jest.fn(),
     },
+    voyage: { count: jest.fn() },
+    container: { count: jest.fn() },
   };
 
   let service: VesselsService;
 
   beforeEach(() => {
     jest.clearAllMocks();
+    mockPrisma.voyage.count.mockResolvedValue(0);
+    mockPrisma.container.count.mockResolvedValue(0);
     // `as any` because we only implement the small part of PrismaService the service needs.
-    service = new VesselsService(mockPrisma as any);
+    service = new VesselsService(mockPrisma as any, passThrough(mockPrisma));
   });
 
   it('findAll() returns vessels ordered by name', async () => {
@@ -51,7 +60,7 @@ describe('VesselsService', () => {
     const created = { id: '1', ...dto };
     mockPrisma.vessel.create.mockResolvedValue(created);
 
-    await expect(service.create(dto)).resolves.toBe(created);
+    await expect(service.create(dto, user)).resolves.toBe(created);
     expect(mockPrisma.vessel.create).toHaveBeenCalledWith({ data: dto });
   });
 
@@ -59,7 +68,38 @@ describe('VesselsService', () => {
     mockPrisma.vessel.findUnique.mockResolvedValue({ id: '1' });
     mockPrisma.vessel.delete.mockResolvedValue({});
 
-    await expect(service.remove('1')).resolves.toEqual({ deleted: true, id: '1' });
+    await expect(service.remove('1', user)).resolves.toEqual({ deleted: true, id: '1' });
     expect(mockPrisma.vessel.delete).toHaveBeenCalledWith({ where: { id: '1' } });
+  });
+
+  it.each([
+    [2, 1, 'X is still used by 2 voyages and 1 container'],
+    [1, 0, 'X is still used by 1 voyage'],
+    [0, 3, 'X is still used by 3 containers'],
+  ])('remove() refuses with %i voyages and %i containers', async (voyages, containers, message) => {
+    mockPrisma.vessel.findUnique.mockResolvedValue({ id: '1', name: 'X' });
+    mockPrisma.voyage.count.mockResolvedValue(voyages);
+    mockPrisma.container.count.mockResolvedValue(containers);
+
+    await expect(service.remove('1', user)).rejects.toThrow(new ConflictException(message));
+    expect(mockPrisma.vessel.delete).not.toHaveBeenCalled();
+  });
+
+  it('create() reports a duplicate', async () => {
+    mockPrisma.vessel.create.mockRejectedValue(
+      new Prisma.PrismaClientKnownRequestError('Unique', { code: 'P2002', clientVersion: 'test' }),
+    );
+    await expect(service.create({} as any, user)).rejects.toBeInstanceOf(ConflictException);
+  });
+});
+
+describe('CreateVesselDto', () => {
+  const good = { imo: '9703291', name: 'MSC Oscar' };
+  const errors = (change: object) =>
+    validateSync(Object.assign(new CreateVesselDto(), good, change)).length;
+
+  it('accepts a correct vessel and refuses wrong codes', () => {
+    expect(errors({})).toBe(0);
+    for (const wrong of [{ imo: '970329' }, { imo: 'IMO9703291' }, { name: '' }, { flag: 'Panama' }]) expect(errors(wrong)).toBe(1);
   });
 });

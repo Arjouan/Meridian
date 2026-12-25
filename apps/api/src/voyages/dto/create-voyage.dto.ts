@@ -6,6 +6,7 @@ import {
   IsDateString,
   IsEnum,
   IsInt,
+  IsNotEmpty,
   IsOptional,
   IsString,
   Min,
@@ -23,15 +24,15 @@ export class CreatePortCallDto {
   @Min(1)
   sequence!: number;
 
-  @ApiPropertyOptional({ example: '2026-10-01T08:00:00Z' })
+  @ApiPropertyOptional({ example: '2026-10-01T08:00:00Z', type: String, nullable: true })
   @IsOptional()
   @IsDateString()
-  plannedArrival?: string;
+  plannedArrival?: string | null;
 
-  @ApiPropertyOptional({ example: '2026-10-01T18:00:00Z' })
+  @ApiPropertyOptional({ example: '2026-10-01T18:00:00Z', type: String, nullable: true })
   @IsOptional()
   @IsDateString()
-  plannedDeparture?: string;
+  plannedDeparture?: string | null;
 
   @ApiPropertyOptional()
   @IsOptional()
@@ -48,6 +49,7 @@ export class CreatePortCallDto {
 export class CreateVoyageDto {
   @ApiProperty({ example: 'MSC-2026-014' })
   @IsString()
+  @IsNotEmpty()
   reference!: string;
 
   @ApiProperty({ description: 'Id of the vessel sailing this voyage' })

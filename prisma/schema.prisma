@@ -125,3 +125,69 @@ model PortCall {
 
   @@unique([voyageId, sequence]) // a voyage can't have two calls with the same sequence number
 }
+
+// ---------- Accounts ----------
+
+/// Each role can do everything the one before it can.
+enum Role {
+  VIEWER // sees everything
+  EDITOR // adds and changes records
+  MANAGER // deletes records
+  ADMIN // manages accounts
+}
+
+model User {
+  id                 String    @id @default(cuid())
+  email              String    @unique // always lower case
+  name               String
+  role               Role      @default(VIEWER)
+  passwordHash       String
+  mustChangePassword Boolean   @default(true) // the password was chosen by someone else
+  isActive           Boolean   @default(true) // accounts are switched off, never deleted
+  lastSignInAt       DateTime?
+  sessions           Session[]
+  changes            Change[]
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+}
+
+model Session {
+  id         String   @id // SHA-256 of the cookie, so a copy of this table opens no session
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId     String
+  createdAt  DateTime @default(now())
+  lastSeenAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+// ---------- Change history ----------
+
+enum RecordKind {
+  VESSEL
+  PORT
+  CONTAINER
+  VOYAGE
+}
+
+enum ChangeAction {
+  ADDED
+  CHANGED
+  DELETED
+}
+
+/// Who changed what, and when. The API only ever adds lines here, see history.service.ts.
+model Change {
+  id         String       @id @default(cuid())
+  at         DateTime     @default(now())
+  kind       RecordKind
+  recordId   String // not a relation: the history of a record outlives it
+  recordName String // as it was at the time, like every name in the details
+  action     ChangeAction
+  details    Json // a list of { field, call?, from, to }
+  user       User         @relation(fields: [userId], references: [id])
+  userId     String
+  userName   String
+
+  @@index([kind, recordId, at])
+}

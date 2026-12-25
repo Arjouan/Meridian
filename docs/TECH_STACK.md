@@ -29,7 +29,7 @@ current targets (see `package.json` files for exact pinned versions).
 | Next.js | ^14.2 | React framework (App Router, SSR) | https://nextjs.org/docs |
 | React | ^18.3 | UI library | https://react.dev |
 | Tailwind CSS | ^3.4 | Utility-first styling | https://tailwindcss.com/docs |
-| MapLibre GL JS | (Phase 3) | Interactive vector maps | https://maplibre.org |
+| Canvas 2D | built in | Fleet map and route charts | https://developer.mozilla.org/docs/Web/API/Canvas_API |
 
 ## Data
 

@@ -25,7 +25,7 @@ export const voyages = [
   {
     reference: 'VY000001',
     vesselImo: '9703291',
-    status: 'IN_PROGRESS',
+    status: 'COMPLETED',
     portCalls: [
       { sequence: 1, portLocode: 'SGSIN', plannedArrival: '2026-09-01T08:00:00Z', plannedDeparture: '2026-09-02T18:00:00Z' },
       { sequence: 2, portLocode: 'NLRTM', plannedArrival: '2026-09-28T06:00:00Z', plannedDeparture: '2026-09-29T20:00:00Z' },
@@ -34,10 +34,38 @@ export const voyages = [
   {
     reference: 'VY000002',
     vesselImo: '9454436',
-    status: 'PLANNED',
+    status: 'COMPLETED',
     portCalls: [
       { sequence: 1, portLocode: 'FRLEH', plannedArrival: '2026-10-10T08:00:00Z', plannedDeparture: '2026-10-11T18:00:00Z' },
       { sequence: 2, portLocode: 'NLRTM', plannedArrival: '2026-10-13T06:00:00Z', plannedDeparture: '2026-10-14T20:00:00Z' },
+    ],
+  },
+  {
+    reference: 'VY000003',
+    vesselImo: '9703291',
+    status: 'IN_PROGRESS',
+    portCalls: [
+      { sequence: 1, portLocode: 'SGSIN', plannedArrival: '2026-12-02T08:00:00Z', plannedDeparture: '2026-12-04T18:00:00Z', actualArrival: '2026-12-02T07:50:00Z', actualDeparture: '2026-12-04T18:10:00Z' },
+      { sequence: 2, portLocode: 'NLRTM', plannedArrival: '2026-12-30T06:00:00Z', plannedDeparture: '2026-12-31T20:00:00Z' },
+    ],
+  },
+  {
+    reference: 'VY000004',
+    vesselImo: '9454436',
+    status: 'IN_PROGRESS',
+    portCalls: [
+      { sequence: 1, portLocode: 'NLRTM', plannedArrival: '2026-12-13T08:00:00Z', plannedDeparture: '2026-12-14T18:00:00Z', actualArrival: '2026-12-13T08:10:00Z', actualDeparture: '2026-12-14T18:20:00Z' },
+      { sequence: 2, portLocode: 'FRLEH', plannedArrival: '2026-12-15T16:00:00Z', plannedDeparture: '2026-12-17T06:00:00Z', actualArrival: '2026-12-15T16:30:00Z', actualDeparture: '2026-12-17T15:00:00Z' },
+      { sequence: 3, portLocode: 'SGSIN', plannedArrival: '2027-01-11T06:00:00Z', plannedDeparture: '2027-01-12T20:00:00Z' },
+    ],
+  },
+  {
+    reference: 'VY000005',
+    vesselImo: '9811000',
+    status: 'PLANNED',
+    portCalls: [
+      { sequence: 1, portLocode: 'SGSIN', plannedArrival: '2026-12-24T08:00:00Z', plannedDeparture: '2026-12-29T18:00:00Z', actualArrival: '2026-12-24T08:20:00Z' },
+      { sequence: 2, portLocode: 'NLRTM', plannedArrival: '2027-01-24T06:00:00Z', plannedDeparture: '2027-01-25T20:00:00Z' },
     ],
   },
 ] as const;

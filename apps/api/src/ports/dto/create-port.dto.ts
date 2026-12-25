@@ -1,19 +1,22 @@
 // apps/api/src/ports/dto/create-port.dto.ts
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNumber, IsString, Max, Min } from 'class-validator';
+import { IsNotEmpty, IsNumber, IsString, Matches, Max, Min } from 'class-validator';
 
 // Validates the body of POST /ports. Every field is required.
 export class CreatePortDto {
   @ApiProperty({ example: 'NLRTM', description: 'UN/LOCODE (5 characters)' })
-  @IsString()
+  @Matches(/^[A-Z]{2}[A-Z2-9]{3}$/, {
+    message: 'locode must be 2 letters for the country and 3 for the place, for example NLRTM',
+  })
   locode!: string;
 
   @ApiProperty({ example: 'Port of Rotterdam' })
   @IsString()
+  @IsNotEmpty()
   name!: string;
 
   @ApiProperty({ example: 'NL', description: 'ISO country code' })
-  @IsString()
+  @Matches(/^[A-Z]{2}$/, { message: 'country must be a 2-letter country code, for example NL' })
   country!: string;
 
   @ApiProperty({ example: 51.95, description: 'Latitude in degrees' })

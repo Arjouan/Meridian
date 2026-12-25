@@ -1,6 +1,9 @@
 import './globals.css';
+import './work.css';
 import type { Metadata } from 'next';
-import { isDemo } from '@/lib/api';
+import { currentTime, isDemo } from '@/lib/demo';
+import { day } from '@/lib/format';
+import { DEFAULT_THEME, THEME_SCRIPT } from '@/lib/theme';
 
 export const metadata: Metadata = {
   title: 'Meridian — Vessel Management System',
@@ -9,11 +12,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    // The script below can change data-theme before React starts.
+    <html lang="en" data-theme={DEFAULT_THEME} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         {isDemo && (
-          <p className="bg-navy px-6 py-2 text-center text-sm text-white">
-            Read-only demo with sample data. The real app reads from a REST API and a PostgreSQL database.
+          <p className="demo-banner">
+            Read-only demo with sample data, set on {day(currentTime())}. The real app reads live data from its API.
           </p>
         )}
         {children}

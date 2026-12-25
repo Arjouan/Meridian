@@ -2,15 +2,1132 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --navy: #15294c;
-  --blue: #1e88e5;
-  --cyan: #35c2f0;
+/* ---------- Type: Sora for titles, Space Grotesk for everything else ---------- */
+@font-face {
+  font-family: 'Sora';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./fonts/sora-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: 'Sora';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./fonts/sora-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./fonts/space-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./fonts/space-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212;
 }
 
+/* ---------- The colours of a nautical chart ---------- */
+:root {
+  --ink: #15294c;
+  --soft: #4d5d78;
+  --sea: #f3f6f2;
+  --paper: #fffdf6;
+  --course: #a3195b;
+  --alert: var(--course);
+  --rule: 1.5px solid var(--ink);
+  --edge: clamp(1.1rem, 3.2vw, 3.2rem);
+}
 body {
-  background: #f7f9fb;
-  color: #0f172a;
-  font-family:
-    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  background: var(--sea);
+  color: var(--ink);
+  font: 500 1.06rem/1.55 'Space Grotesk', system-ui, sans-serif;
+  overflow-x: clip;
+}
+h1 {
+  font-family: 'Sora', system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.9;
+}
+:focus-visible {
+  outline: 3px solid var(--course);
+  outline-offset: 4px;
+}
+.live {
+  color: var(--course);
+}
+.demo-banner {
+  padding: 0.5rem var(--edge);
+  background: var(--ink);
+  color: #fff;
+  font-size: 0.95rem;
+  text-align: center;
+}
+
+/* ---------- Top bar ---------- */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 1.8rem;
+}
+.bar nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6rem;
+  margin-right: auto;
+}
+.bar a {
+  padding: 0.4rem 0;
+}
+.bar a:hover {
+  color: var(--course);
+}
+.bar a[aria-current='page'] {
+  color: var(--course);
+  font-weight: 700;
+}
+
+.bar .who {
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.theme-switch {
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid;
+  font-weight: 700;
+}
+.theme-switch:hover {
+  color: var(--course);
+}
+:root:not([data-theme='work']) .to-chart,
+[data-theme='work'] .to-work,
+/* The voyage on the demo's first page only exists as a chart. */
+.home .theme-switch {
+  display: none;
+}
+.chart-key {
+  display: none;
+}
+.text-link {
+  display: inline-block;
+  padding-block: 0.7rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+/* ---------- Paper cards ---------- */
+.note-card {
+  max-width: 29rem;
+  padding: 1.3rem 1.4rem;
+  background: var(--paper);
+  border: var(--rule);
+}
+.note-card p + p {
+  margin-top: 0.7rem;
+}
+.note-card a,
+.foot a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.note-card a:hover,
+.foot a:hover {
+  color: var(--course);
+}
+.note-card .aside-note {
+  margin-top: 0.7rem;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+.log {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.1rem 1rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: var(--rule);
+}
+.log dt {
+  color: var(--soft);
+}
+.log dd {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Home: the voyage ---------- */
+.home {
+  position: relative;
+}
+.home > .bar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  padding: 1rem var(--edge);
+}
+.stage-view {
+  position: relative;
+  overflow: hidden;
+}
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.stage-ui {
+  position: relative;
+  padding: 96vw var(--edge) 3.5rem;
+}
+.stage h1,
+.stage-empty h1 {
+  margin-left: -0.05em;
+  font-size: 21vw;
+}
+.stage .note-card,
+.stage-empty .note-card {
+  margin-top: 1.2rem;
+}
+.stage-panel {
+  margin-top: 1.6rem;
+}
+.stage-empty {
+  padding: 9rem var(--edge) 5rem;
+}
+.panel {
+  background: var(--paper);
+  border: var(--rule);
+}
+.panel .register {
+  padding: 0.6rem 1.2rem 0.4rem;
+}
+.panel table {
+  font-size: 1rem;
+}
+.panel figcaption {
+  padding: 0.55rem 1.2rem;
+  background: var(--ink);
+  color: #fff;
+}
+.panel figcaption a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (min-width: 861px) {
+  .stage-ui {
+    padding-top: 40vw;
+  }
+  .stage h1,
+  .stage-empty h1 {
+    font-size: min(17vw, 34vh);
+  }
+}
+/* Keep in step with CINEMA in components/VoyageStage.tsx. */
+@media (min-width: 861px) and (min-height: 660px) and (prefers-reduced-motion: no-preference) {
+  .stage {
+    height: 420vh;
+  }
+  .stage-view {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+  }
+  .stage-ui {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: max(5rem, 10vh) var(--edge) 5vh;
+  }
+  .stage-panel {
+    position: absolute;
+    right: var(--edge);
+    bottom: 6vh;
+    width: min(46vw, 40rem);
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ---------- Home: the four registers ---------- */
+.index {
+  padding: 6rem var(--edge) 2.5rem;
+}
+.index ul {
+  border-top: var(--rule);
+}
+.index li {
+  border-bottom: var(--rule);
+}
+.index li a {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) auto;
+  gap: 0.2rem 2rem;
+  align-items: baseline;
+  padding: 1.3rem 0;
+}
+.index b {
+  font: 700 clamp(1.9rem, 4.6vw, 4rem)/1.1 'Sora', sans-serif;
+  letter-spacing: -0.045em;
+}
+.index li a:hover b {
+  color: var(--course);
+}
+.index span {
+  color: var(--soft);
+}
+.index .count {
+  color: var(--ink);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin-top: 4rem;
+}
+
+/* ---------- Fleet map ---------- */
+.fleet > .bar {
+  padding: 0.6rem var(--edge);
+  border-bottom: var(--rule);
+}
+.fleet > .chart {
+  position: relative;
+  height: max(46vh, 18rem);
+}
+.chart canvas {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.chart canvas:focus-visible {
+  outline-offset: -3px;
+}
+.chart-tools {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  display: flex;
+  background: var(--paper);
+  border: var(--rule);
+}
+.chart-tools button {
+  min-width: 3.6rem;
+  min-height: 2.9rem;
+  padding: 0 0.6rem;
+  font-weight: 700;
+}
+.chart-tools button + button {
+  border-left: 1px solid rgba(21, 41, 76, 0.28);
+}
+.chart-tools button:hover {
+  color: var(--course);
+}
+.fleet h1 {
+  padding: 1.2rem var(--edge) 1rem;
+  font-size: 13vw;
+  letter-spacing: -0.015em;
+}
+.timeline {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.6rem 1.2rem;
+  align-items: center;
+  padding: 0.8rem var(--edge);
+  background: var(--paper);
+  border-block: var(--rule);
+}
+.timeline label {
+  color: var(--course);
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.timeline input {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 1.8rem;
+  accent-color: var(--course);
+}
+.timeline button {
+  min-width: 5.2rem;
+  padding: 0.5rem 1rem;
+  border: var(--rule);
+  font-weight: 700;
+}
+.timeline button:first-child {
+  background: var(--ink);
+  color: #fff;
+}
+.timeline button:hover:enabled {
+  border-color: var(--course);
+}
+.timeline button:disabled {
+  opacity: 0.45;
+}
+.fleet-list {
+  padding: 0 var(--edge) 2rem;
+}
+.fleet-list li {
+  border-bottom: 1px solid rgba(21, 41, 76, 0.28);
+}
+.fleet-list button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  width: 100%;
+  padding: 0.6rem 0.9rem;
+  border-left: 5px solid transparent;
+  line-height: 1.4;
+  text-align: left;
+}
+.fleet-list button > :nth-child(n + 3) {
+  grid-column: 1 / -1;
+}
+.fleet-list button:hover b,
+.fleet-list button[aria-pressed='true'] b {
+  color: var(--course);
+}
+.fleet-list button[aria-pressed='true'] {
+  border-left-color: var(--course);
+}
+.fleet-list li a {
+  display: block;
+  padding: 0 0.9rem 0.8rem 1.2rem;
+  border-left: 5px solid var(--course);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.fleet-list :focus-visible {
+  outline-offset: -3px;
+}
+.fleet-list .code {
+  color: var(--soft);
+}
+.fleet-list p {
+  padding: 0.7rem 0.9rem;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+/* Same width as the check in components/FleetMap.tsx. */
+@media (min-width: 861px) {
+  .fleet {
+    display: grid;
+    grid-template: auto auto minmax(0, 1fr) auto / minmax(0, 1fr);
+    height: 100vh;
+    min-height: 40rem;
+  }
+  .demo-banner + .fleet {
+    height: calc(100vh - 2.6rem);
+  }
+  .chart-tools {
+    flex-direction: column;
+  }
+  .chart-tools button + button {
+    border-top: 1px solid rgba(21, 41, 76, 0.28);
+    border-left: 0;
+  }
+  .fleet > .chart {
+    grid-area: 2 / 1 / 4 / 2;
+    height: 100%;
+    min-height: 0;
+  }
+  .fleet h1 {
+    grid-area: 2 / 1;
+    z-index: 1;
+    padding: 1.6rem var(--edge) 0;
+    font-size: min(6.6vw, 12vh);
+    pointer-events: none;
+  }
+  .timeline {
+    grid-area: 4 / 1;
+    grid-template-columns: auto 9rem 1fr auto;
+    border-bottom: 0;
+  }
+  .timeline input {
+    grid-area: auto;
+  }
+  .fleet-list {
+    grid-area: 3 / 1;
+    z-index: 1;
+    align-self: end;
+    width: 23rem;
+    max-height: calc(100% - 3.6rem);
+    margin: 1.2rem var(--edge) 2.6rem;
+    padding: 0;
+    overflow-y: auto;
+    background: var(--paper);
+    border: var(--rule);
+    font-size: 1rem;
+  }
+}
+
+/* ---------- List pages: a chart sheet with a degree scale along the bottom ---------- */
+.sheet {
+  min-height: 100vh;
+  padding: 1rem var(--edge) 5rem;
+  border-bottom: 12px solid;
+  border-image: repeating-linear-gradient(90deg, var(--ink) 0 28px, var(--paper) 28px 56px) 12;
+}
+.sheet h1 {
+  margin: 1.6rem 0 0 -0.03em;
+  font-size: clamp(2.3rem, 5vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.sheet .intro {
+  max-width: 40rem;
+  margin-top: 0.9rem;
+}
+.sheet > .record-list,
+.sheet > .note-card {
+  margin-top: 1.8rem;
+}
+.view-only {
+  margin-block: 0.9rem;
+  color: var(--soft);
+}
+.as-of {
+  margin-top: 1.6rem;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+/* ---------- Overview ---------- */
+h1 + .as-of {
+  margin-top: 0.6rem;
+}
+.counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 1.2rem;
+  background: var(--paper);
+  border: var(--rule);
+}
+.counts > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 0.7rem 1.1rem;
+}
+.counts > div + div {
+  border-left: var(--rule);
+}
+.counts dd {
+  font: 700 2.4rem/1.1 'Sora', sans-serif;
+  letter-spacing: -0.04em;
+}
+.counts .alert {
+  background: var(--alert);
+  color: #fff;
+}
+.missing {
+  color: var(--alert);
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .counts > :nth-child(3) {
+    border-left: 0;
+  }
+  .counts > :nth-child(n + 3) {
+    border-top: var(--rule);
+  }
+}
+
+/* ---------- Detail pages ---------- */
+.back {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 0;
+}
+.back + h1 {
+  margin-top: 0.3rem;
+}
+.sheet .back:hover,
+.register a:hover,
+.facts a:hover {
+  color: var(--course);
+}
+.register a,
+.facts a,
+.saved a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+/* The whole height of the row can be tapped, gloves included. */
+.register a {
+  display: inline-block;
+  margin-block: -0.7rem;
+  padding-block: 0.7rem;
+}
+.facts a {
+  display: inline-block;
+  margin-block: -0.4rem;
+  padding-block: 0.4rem;
+}
+.panel .register a {
+  margin-block: -0.5rem;
+  padding-block: 0.5rem;
+}
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem clamp(1.6rem, 4vw, 3.6rem);
+  margin-top: 1.4rem;
+  padding: 1rem 0;
+  border-block: var(--rule);
+}
+.facts dt {
+  color: var(--soft);
+}
+.facts dd {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.detail {
+  margin-top: 1.8rem;
+}
+.history li + li {
+  margin-top: 0.2rem;
+}
+/* The two tables, latest and older changes, line up. */
+.history .register :is(th, td):first-child,
+.history .register :is(th, td):nth-child(2) {
+  width: 15rem;
+}
+.history ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.history summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3.25rem;
+  margin-top: 0.8rem;
+  padding: 0.6rem 1.3rem;
+  border: var(--rule);
+  font-weight: 700;
+  cursor: pointer;
+}
+.history summary::-webkit-details-marker {
+  display: none;
+}
+.history summary:focus-visible {
+  outline: 3px solid var(--course);
+  outline-offset: 2px;
+}
+.detail + .related,
+.related + .related,
+.detail > div + .route {
+  margin-top: 2.6rem;
+}
+.related h2 {
+  margin-bottom: 0.5rem;
+  font: 700 1.35rem/1.2 'Sora', sans-serif;
+  letter-spacing: -0.03em;
+}
+.actual {
+  display: block;
+}
+.entry {
+  margin-top: 1.4rem;
+}
+.detail .entry:first-child {
+  margin-top: 0;
+}
+.entry .note-card .buttons {
+  margin-top: 1.1rem;
+}
+.entry + .related {
+  margin-top: 2.6rem;
+}
+.entry button,
+.finder button,
+.found button,
+.record-list > .more {
+  min-height: 3.25rem;
+  padding: 0.6rem 1.3rem;
+  border: var(--rule);
+  font-weight: 700;
+}
+.entry button.primary {
+  background: var(--ink);
+  color: #fff;
+}
+:is(.entry, .finder, .found) button:hover:enabled,
+.record-list > .more:hover {
+  border-color: var(--course);
+}
+.entry button:disabled {
+  opacity: 0.45;
+}
+.entry form {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 29rem;
+  padding: 1.3rem 1.4rem;
+  background: var(--paper);
+  border: var(--rule);
+}
+.entry.wide form {
+  max-width: 42rem;
+}
+.entry + .entry {
+  margin-top: 0.7rem;
+}
+.entry .call {
+  display: grid;
+  gap: 0.9rem;
+  padding-top: 1.1rem;
+  border-top: var(--rule);
+}
+.entry .call legend {
+  float: left;
+  margin: 0;
+  font-family: 'Sora', sans-serif;
+}
+.entry .call legend + * {
+  clear: both;
+}
+.entry .call label {
+  font-weight: 500;
+}
+.entry .pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 0.9rem;
+}
+.entry :is(select, input):disabled {
+  background: var(--sea);
+  opacity: 1;
+}
+:is(.entry, .finder) label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+:is(.entry, .finder) :is(select, input) {
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.6rem 0.8rem;
+  border: var(--rule);
+  border-radius: 0;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+.entry .fields {
+  display: grid;
+  gap: 1.1rem;
+}
+.entry .choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+.entry legend {
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+.entry .choices label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: 0.5rem 0.8rem;
+  background: #fff;
+  border: var(--rule);
+  font-weight: 500;
+}
+.entry .choices input {
+  flex: none;
+  width: 1.2rem;
+  min-height: 0;
+  height: 1.2rem;
+  accent-color: var(--ink);
+}
+.entry .choices label:has(:checked) {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+.entry .choices label:has(:focus-visible) {
+  outline: 3px solid var(--course);
+  outline-offset: 2px;
+}
+.entry .number {
+  text-transform: uppercase;
+}
+.entry button.danger {
+  background: var(--alert);
+  border-color: var(--alert);
+  color: #fff;
+}
+.entry [aria-invalid='true'] {
+  border-color: var(--alert);
+  outline: 1px solid var(--alert);
+}
+.entry .hint {
+  margin-top: 0.4rem;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+.entry .hint.missing {
+  color: var(--alert);
+  font-weight: 700;
+}
+.entry :is(.missing, .hint):empty {
+  display: none;
+}
+.entry .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+}
+.entry .saved:not(:empty) {
+  margin-top: 0.8rem;
+  font-weight: 700;
+}
+@media (max-width: 600px) {
+  .entry button {
+    flex: 1 1 100%;
+  }
+  .entry > button {
+    width: 100%;
+  }
+  .entry .call button {
+    flex-basis: 0;
+    padding-inline: 0.5rem;
+    white-space: nowrap;
+  }
+}
+.route {
+  align-self: start;
+  margin-block: 0 2rem;
+  background: var(--paper);
+  border: var(--rule);
+}
+.route figcaption {
+  display: grid;
+  padding: 0.7rem 1rem;
+  border-bottom: var(--rule);
+}
+.route figcaption b {
+  font-size: 1.15rem;
+}
+.route figcaption span {
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+.route canvas {
+  width: 100%;
+  height: 12rem;
+}
+@media (min-width: 700px) {
+  .route canvas {
+    height: clamp(15rem, 38vh, 24rem);
+  }
+}
+@media (min-width: 1100px) {
+  .with-chart {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+  .detail.with-chart > .route {
+    order: 1;
+    margin: 0;
+  }
+}
+
+.register {
+  container-type: inline-size;
+}
+.register table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+.register th,
+.register td {
+  padding: 0.95rem 1.5rem 0.95rem 0;
+  vertical-align: baseline;
+}
+.register thead th {
+  padding-block: 0.6rem;
+  border-bottom: var(--rule);
+  color: var(--soft);
+  font-weight: 500;
+  white-space: nowrap;
+}
+.register tbody tr {
+  border-bottom: 1px solid rgba(21, 41, 76, 0.28);
+}
+.register tbody th {
+  font-weight: 700;
+}
+.sheet .register tbody th {
+  font-size: 1.2rem;
+}
+.panel .register :is(th, td) {
+  padding: 0.5rem 1rem 0.5rem 0;
+}
+.panel .register :is(th, td):last-child {
+  padding-right: 0;
+}
+.panel .register tbody tr:last-child {
+  border-bottom: 0;
+}
+.register .code {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.status {
+  white-space: nowrap;
+}
+.status.live {
+  font-weight: 700;
+}
+/* ---------- Accounts ---------- */
+.entry .password {
+  display: flex;
+}
+.entry .password button {
+  flex: 0 0 5rem;
+  padding-inline: 0;
+  border-left: 0;
+}
+.entry .choices.roles {
+  grid-template-columns: 1fr;
+}
+.entry .secret {
+  margin-block: 0.7rem;
+  font: 700 1.5rem/1.3 ui-monospace, Menlo, Consolas, monospace;
+  user-select: all;
+}
+.entry + .register {
+  margin-top: 1.8rem;
+}
+.row-button {
+  min-width: 4.5rem;
+  min-height: 2.75rem;
+  margin-block: -0.6rem;
+  border: var(--rule);
+  font-weight: 700;
+}
+.row-button:hover {
+  border-color: var(--course);
+}
+@container (width < 700px) {
+  .row-button {
+    justify-self: start;
+    margin-block: 0.4rem 0;
+  }
+}
+
+/* ---------- Search, filters and sorting ---------- */
+.record-list {
+  container-type: inline-size;
+}
+.finder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+.finder .search {
+  flex: 1 1 18rem;
+  max-width: 29rem;
+}
+.finder ::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.finder .filters {
+  display: flex;
+  flex: 1 1 24rem;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+.finder .filters > div {
+  flex: 0 1 12rem;
+}
+.finder :is(.toggle, .sort) {
+  display: none;
+}
+.found {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.25rem;
+  margin-block: 0.7rem 0.6rem;
+  font-weight: 700;
+}
+.record-list > .more {
+  margin-top: 1.4rem;
+}
+.register th:has(> button) {
+  padding-block: 0;
+}
+.register th > button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.9rem;
+  color: inherit;
+  font: inherit;
+}
+.register th[aria-sort] > button {
+  color: var(--ink);
+  font-weight: 700;
+}
+.register th > button:hover {
+  color: var(--course);
+}
+.register th svg {
+  width: 0.6rem;
+  fill: currentColor;
+}
+.register th path {
+  opacity: 0.35;
+}
+.register th[aria-sort='ascending'] .up,
+.register th[aria-sort='descending'] .down {
+  opacity: 1;
+}
+.register th[aria-sort='ascending'] .down,
+.register th[aria-sort='descending'] .up {
+  opacity: 0;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* On phones the results come first: filters open on request, and stacked rows sort from a menu. */
+@container (width < 700px) {
+  .finder > * {
+    flex: 1 1 100%;
+    max-width: none;
+  }
+  .finder .toggle,
+  .finder .sort {
+    display: block;
+  }
+  .finder .filters:not(.open) {
+    display: none;
+  }
+  .finder .filters > div {
+    flex: 1 1 calc(50% - 0.45rem);
+    min-width: 8rem;
+  }
+  .finder .filters > .sort {
+    flex-basis: 100%;
+  }
+  .record-list > .more {
+    width: 100%;
+  }
+}
+/* The home panel is a summary: on phones it leaves out the container type. */
+@container (width < 480px) {
+  .panel .register :is(th, td):nth-child(2) {
+    display: none;
+  }
+}
+@container (width < 700px) {
+  .sheet .register table,
+  .sheet .register tbody,
+  .sheet .register tr,
+  .sheet .register tbody th,
+  .sheet .register td {
+    display: block;
+  }
+  .sheet .register thead {
+    display: none;
+  }
+  .history .register :is(th, td):nth-child(-n + 2) {
+    width: auto;
+  }
+  .sheet .register tbody tr {
+    padding: 1.1rem 0;
+    border-bottom: var(--rule);
+  }
+  .sheet .register tbody tr:first-child {
+    border-top: var(--rule);
+  }
+  .sheet .register :is(th, td) {
+    padding: 0.1rem 0;
+  }
+  .sheet .register td {
+    display: grid;
+    grid-template-columns: 8.2rem minmax(0, 1fr);
+    white-space: normal;
+  }
+  .sheet .register td::before {
+    content: attr(data-label);
+    color: var(--soft);
+    font-weight: 500;
+  }
+}
+@media (max-width: 860px) {
+  .index {
+    padding-top: 4rem;
+  }
+  .index li a {
+    grid-template-columns: 1fr auto;
+  }
+  .index li a span:not(.count) {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .bar {
+    justify-content: space-between;
+  }
+  .bar nav {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    order: 1;
+    width: 100%;
+    margin: 0;
+    justify-content: space-between;
+    gap: 0;
+  }
+  .bar nav a {
+    padding: 0.55rem 0;
+  }
+  .home > .bar {
+    padding-block: 0.5rem;
+    background: var(--sea);
+    border-bottom: var(--rule);
+  }
 }

@@ -55,3 +55,5 @@ export interface Container {
   currentPortId?: string | null;
   vesselId?: string | null;
 }
+
+export type Role = 'VIEWER' | 'EDITOR' | 'MANAGER' | 'ADMIN';

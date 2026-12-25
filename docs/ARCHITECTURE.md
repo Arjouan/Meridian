@@ -68,8 +68,8 @@ The API is organised in layers, from the outside in:
   column is added via a raw SQL migration; `latitude`/`longitude` are kept for convenience.
 - **Container** — a box (ISO number, type, status) linked to its current port and vessel.
 
-Later phases add **Voyage**, **PortCall**, **TrackingEvent** (time-series), **Certificate**, and
-**EmissionRecord**.
+Added since: **Voyage** and **PortCall**, user accounts with roles, and the change history. Later phases
+add **TrackingEvent** (time-series), **Certificate**, and **EmissionRecord**.
 
 ## 5. Why these technologies
 
@@ -87,7 +87,7 @@ product, in a domain that is **geographic, event-driven, and real-time**.
 | ORM | **Prisma** | Type-safe models + migrations + great DX; drop to raw SQL for PostGIS/Timescale. Considered: TypeORM (rougher DX), Drizzle. |
 | Frontend | **Next.js + React** | Routing, SSR, and a polished single framework — ideal for a portfolio-quality UI. |
 | Styling | **Tailwind CSS** (+ shadcn/ui) | Professional, consistent UI built quickly and fully controllable. |
-| Maps | **MapLibre GL JS** | Open-source, high-performance vector maps — the visual centrepiece. Considered: Mapbox (nicer defaults, usage-based cost), Leaflet (raster-first). |
+| Maps | **Canvas, drawn by the app** | Country outlines and routes need no map server or key, and the map matches each look. **MapLibre GL JS** is the option if detailed maps are needed. Also considered: Mapbox (nicer defaults, usage-based cost), Leaflet (raster-first). |
 | Jobs / realtime | **BullMQ + Redis**, WebSockets, MQTT | Off-request-path work (ETAs, expiry checks, emissions); MQTT for streaming AIS positions later. |
 | Infra | **Docker Compose** | One command to run the whole stack locally, reproducible everywhere. |
 | CI | **GitHub Actions** | Automated checks on every push; visible engineering discipline for the portfolio. |

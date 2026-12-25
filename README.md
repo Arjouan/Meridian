@@ -17,31 +17,58 @@
 </p>
 
 <p align="center">
-  <img src="docs/images/containers.webp" alt="Containers page: a table with each container's ISO number, type, owner, status, vessel and port" width="100%">
+  <img src="docs/images/overview.webp" alt="Operations overview in the work view: one late ship in red, the next arrivals, the ships at sea and a map" width="100%">
 </p>
 
-I build Meridian on my own, from the database schema to the web pages. The core is working: you can
-manage a fleet, its ports, its containers and its voyages through a documented API. Container
-tracking is next.
+I build Meridian on my own, from the database schema to the web pages. You can run a small fleet with
+it today: sign in, plan voyages, record arrivals and departures, manage containers, and see what is
+late. Container tracking is next.
+
+## Where the project is
+
+| Phase | Status |
+|---|---|
+| 0. Foundations and tooling | Done |
+| 1. Vessels, ports and containers | Done |
+| 2. Voyages and container tracking | In progress: voyages done, tracking next |
+| 3. Web pages and map | In progress: pages and fleet map done, public tracking page left |
+| 4. Certificates and expiry alerts | Not started |
+| 5. CO₂ estimates | Not started |
+| 6. Dashboards, accounts and separate carriers | In progress: overview, accounts, roles and change history done |
+| 7. Hosting and final polish | In progress: read-only demo online, the full app is not hosted yet |
 
 ## What works today
 
 - **Vessels, ports, containers and voyages:** create, read, update and delete each one through the REST API.
 - **Voyages with ordered port calls:** a voyage and all its stops are saved in one request.
 - **Checked input:** requests are validated, and a container that points to an unknown vessel or port gets a clear 400 error.
-- **Web pages:** four read-only lists, served live from the API.
+- **Accounts and roles:** everyone signs in. A viewer sees everything, an editor also adds and changes records, a manager also deletes them, and an administrator also manages accounts. The API checks every request.
+- **Two looks:** the chart view is a nautical chart, the work view is plain and dense, with ships as arrows and red only for late ones. A button in the top bar switches between them, and each device remembers its choice. The app opens in the work view, the demo in the chart view.
+- **Change history:** each vessel, container, voyage and port shows who changed what and when, also after it is deleted.
+- **Operations overview:** the first screen shows what is late, arriving next and at sea. It refreshes every minute, and keeps the last data on screen if the connection drops.
+- **Web pages:** a world map of the fleet that moves, zooms and has a date slider, and a list and a detail page for each kind of record. They are served live from the API. Every record can be added, edited and deleted on the web.
+- **Finding records:** search, filter and sort every list. `CSQU 305438 3` finds CSQU3054383, and the page address keeps the search, so it can be shared.
+- **Managing containers:** add, edit and delete containers on the web, and update a status, vessel or port in a few taps. A likely typing mistake in a container number gets a warning.
+- **Managing vessels and ports:** a ship or port that a voyage or container still uses cannot be deleted. Positions can be typed as `51.95` or `51°57′ N`.
+- **Planning voyages:** add, edit, cancel and delete voyages with their port calls. Recorded times are kept when a plan changes, and two people editing the same voyage cannot undo each other's work.
+- **Recording arrivals and departures:** enter, correct or remove an actual time on the voyage page. The voyage's status follows.
 - **API documentation:** generated with OpenAPI, at `/docs`.
-- **Tests and CI:** 22 unit tests on the service layer. Every pull request is linted, tested and built.
+- **Tests and CI:** unit tests on the API's service layer and on the overview's rules. Every pull request is linted, tested and built.
+
+<p align="center">
+  <img src="docs/images/fleet-map.webp" alt="Fleet map in the chart view: ships drawn on their routes between Rotterdam, Le Havre and Singapore, a list of voyages and a date slider" width="100%">
+</p>
 
 ## What comes next
 
-| Step | Status |
-|---|---|
-| Container tracking: movement history and current position | Next |
-| Detail pages, live map and a public "track my container" page | Planned |
-| Certificate and survey expiry alerts | Planned |
-| CO₂ estimates per voyage and per container | Planned |
-| Login, roles and separate data for each carrier | Planned |
+1. **Container tracking:** the movement history of each container, and its current position worked out from it.
+2. **Public "track my container" page:** for a carrier's customers, without an account.
+3. **Host the full app:** with browser tests that run on every change.
+4. **Certificate and survey expiry alerts.**
+5. **CO₂ estimates** per voyage and per container.
+6. **Separate data for each carrier.**
+
+Ship positions on the map are estimated from the port call dates. Live positions (AIS) come later.
 
 The full plan is in [`ROADMAP.md`](ROADMAP.md), and finished work is in [`CHANGELOG.md`](CHANGELOG.md).
 
@@ -55,7 +82,7 @@ The full plan is in [`ROADMAP.md`](ROADMAP.md), and finished work is in [`CHANGE
 | Tests | Jest |
 | Tooling | npm workspaces, Docker Compose, GitHub Actions |
 
-PostGIS and Redis already start with Docker Compose, ready for the map and the scheduled alerts.
+PostGIS and Redis already start with Docker Compose, ready for tracking and the scheduled alerts.
 The app doesn't use them yet.
 
 ## Run it locally
@@ -71,8 +98,12 @@ npm install
 npm run db:generate
 npm run db:migrate
 npm run db:seed
+npm run admin
 npm run dev
 ```
+
+`npm run admin` creates the first administrator and shows a temporary password. Run it again with the same
+email if nobody can sign in any more.
 
 | | Address |
 |---|---|
@@ -81,14 +112,14 @@ npm run dev
 | API documentation | http://localhost:3001/docs |
 
 Prefer not to use a terminal? Double-click `Launch Meridian` (`.command` on macOS, `.bat` on Windows).
-It does the setup the first time, then starts the app.
+It does the setup the first time, asks for the first administrator in its window, then starts the app.
 
 Run the tests with `npm test`.
 
 ## Project structure
 
 ```
-apps/api          NestJS API: one module each for vessels, ports, containers and voyages
+apps/api          NestJS API: one module each for vessels, ports, containers and voyages, plus accounts and history
 apps/web          Next.js pages
 packages/shared   Shared TypeScript types
 prisma            Database schema, migrations and sample data

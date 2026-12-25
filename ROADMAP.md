@@ -33,9 +33,13 @@ Legend: ✅ done · 🚧 in progress · ⬜ not started
 
 **Milestone:** look up a container and see its complete journey.
 
-## Phase 3 — Frontend UI & live map · ⬜
-- ⬜ Lists + detail pages for vessels, containers, voyages
-- ⬜ Interactive MapLibre map (ports, vessels, containers)
+## Phase 3 — Frontend UI & live map · 🚧
+- ✅ Lists + detail pages for vessels, containers, voyages, ports
+- ✅ Forms to add, edit and delete every record, and to record arrivals and departures
+- ✅ Search, filters and sorting
+- ✅ World map of the fleet with a date slider (drawn on a canvas, positions estimated from port calls)
+- ✅ Two looks: work view and chart view
+- ⬜ Containers on the map (needs tracking)
 - ⬜ Public "track my container" page
 
 **Milestone:** an impressive live demo — the portfolio centrepiece.
@@ -52,15 +56,19 @@ Legend: ✅ done · 🚧 in progress · ⬜ not started
 
 **Milestone:** every voyage shows a credible CO₂ figure and a downloadable report.
 
-## Phase 6 — Dashboards, reporting, auth & multi-tenancy · ⬜
-- ⬜ Operations dashboards + KPIs, PDF/CSV export
-- ⬜ Login, roles, tenant isolation, customer portal
+## Phase 6 — Dashboards, reporting, auth & multi-tenancy · 🚧
+- ✅ Operations overview: late, arriving next, at sea
+- ⬜ KPIs, PDF/CSV export
+- ✅ Login and roles
+- ✅ Change history: who changed what and when
+- ⬜ Tenant isolation, customer portal
 
 **Milestone:** two operators log in and each sees only their own fleet.
 
-## Phase 7 — Polish, deploy & write-up · ⬜
-- ⬜ Deploy to a public URL, end-to-end tests
-- ⬜ Strong README + architecture doc + demo video
+## Phase 7 — Polish, deploy & write-up · 🚧
+- ✅ Read-only demo on GitHub Pages
+- ⬜ Host the full app, end-to-end tests
+- ⬜ Demo video
 
 **Milestone:** a public, polished, documented demo linkable from a CV.
 
