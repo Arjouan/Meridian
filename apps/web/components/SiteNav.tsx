@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { isDemo } from '@/lib/demo';
+import { isDemo, OVERVIEW } from '@/lib/demo';
 import { currentUser } from '@/lib/read';
 import { ThemeSwitch } from './ThemeSwitch';
 
@@ -10,9 +10,6 @@ const PAGES = [
   ['/containers', 'Containers'],
   ['/ports', 'Ports'],
 ] as const;
-
-/** The overview is the app's first screen. The public demo opens on the showcase instead. */
-export const OVERVIEW = isDemo ? '/overview' : '/';
 
 export const Mark = () => (
   <Link href="/" className="mark" aria-label="Meridian home">

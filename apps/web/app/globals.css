@@ -118,6 +118,28 @@ h1 {
 .chart-key {
   display: none;
 }
+.view-links {
+  display: flex;
+  gap: 0.6rem;
+}
+.home .view-links a {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.home .view-links a:first-child {
+  background: var(--ink);
+  color: #fff;
+}
+.home .view-links a:hover {
+  text-decoration: underline;
+}
 .text-link {
   display: inline-block;
   padding-block: 0.7rem;

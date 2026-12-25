@@ -1,5 +1,5 @@
 import { getList } from '@/lib/read';
-import { currentTime, isDemo } from '@/lib/demo';
+import { currentTime, isDemo, OVERVIEW } from '@/lib/demo';
 import { duration, moment, place } from '@/lib/format';
 import { operations, type Late } from '@/lib/operations';
 import type { Voyage } from '@/lib/types';
@@ -8,7 +8,7 @@ import { Related } from './DetailPage';
 import { LiveData } from './LiveData';
 import type { Column } from './Register';
 import { RouteChart } from './RouteChart';
-import { OVERVIEW, SiteNav } from './SiteNav';
+import { SiteNav } from './SiteNav';
 
 const WEEK = 7 * 24 * 3_600_000;
 

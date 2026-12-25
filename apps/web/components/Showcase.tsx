@@ -4,7 +4,8 @@ import { featured } from '@/lib/course';
 import { label, place } from '@/lib/format';
 import type { Container, Port, Vessel, Voyage } from '@/lib/types';
 import { Register, Status } from './Register';
-import { OVERVIEW, SiteNav } from './SiteNav';
+import { SiteNav } from './SiteNav';
+import { ViewLinks } from './ViewLinks';
 import { VoyageStage } from './VoyageStage';
 
 const pitch =
@@ -57,9 +58,7 @@ export async function Showcase() {
           }
         >
           <p>{pitch}</p>
-          <p>
-            <Link href={OVERVIEW}>Open the operations overview</Link>
-          </p>
+          <ViewLinks />
         </VoyageStage>
       ) : (
         <section className="stage-empty" aria-label="Meridian">
