@@ -15,6 +15,7 @@ Short version, from this folder:
 docker compose up -d
 npm install
 npm run db:generate && npm run db:migrate && npm run db:seed
+npm run admin -- --if-none   # only asks when there is no administrator yet
 npm run dev          # web :3000, API :3001/docs
 ```
 

@@ -1,0 +1,569 @@
+/* The work view: plain, dense, and red only for problems. Chosen with components/ThemeSwitch.tsx.
+   It restyles the pages of globals.css; the showcase on the demo's first page stays as it is. */
+[data-theme='work'] body:not(:has(.home)) {
+  background: #f3f5f7;
+}
+[data-theme='work'] :is(.sheet, .fleet) {
+  --ink: #1b2430;
+  --soft: #56616f;
+  --sea: #f3f5f7;
+  --paper: #fff;
+  --course: #1a56b0;
+  --alert: #c0261b;
+  --line: #d5dbe2;
+  --rule: 1px solid var(--line);
+  --edge: clamp(0.9rem, 1.6vw, 1.5rem);
+  /* How tall things you press are. Bigger on touch screens, below. */
+  --tap: 2.25rem;
+  color: var(--ink);
+  font:
+    400 0.875rem/1.45 system-ui,
+    sans-serif;
+
+  h1 {
+    margin: 1rem 0 0;
+    font:
+      650 1.4rem/1.25 system-ui,
+      sans-serif;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline-width: 2px;
+    outline-offset: 1px;
+  }
+  .late {
+    color: var(--alert);
+  }
+
+  /* ---------- Top bar ---------- */
+  > .bar {
+    gap: 0 1.4rem;
+    min-height: 3rem;
+    margin-inline: calc(-1 * var(--edge));
+    padding: 0 var(--edge);
+    background: #16243a;
+    border: 0;
+    color: #d3dbe6;
+  }
+  .bar nav {
+    gap: 0 0.3rem;
+    align-self: stretch;
+  }
+  .bar nav a {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 0.7rem;
+    border-block: 3px solid transparent;
+  }
+  .bar a:hover,
+  .bar a[aria-current='page'],
+  .theme-switch:hover {
+    color: #fff;
+  }
+  .bar a[aria-current='page'] {
+    border-bottom-color: #7fb0f5;
+    font-weight: 600;
+  }
+  .bar :focus-visible {
+    outline-color: #fff;
+    outline-offset: -3px;
+  }
+  .bar .who {
+    border: 0;
+  }
+  .mark svg {
+    width: 30px;
+    height: 30px;
+  }
+  .mark [stroke='#15294C'] {
+    stroke: #fff;
+  }
+  .mark [fill='#15294C'] {
+    fill: #fff;
+  }
+  .mark [stroke='#A3195B'] {
+    stroke: #7fb0f5;
+  }
+  .theme-switch {
+    min-height: 1.9rem;
+    border: 1px solid #5c6b82;
+    border-radius: 4px;
+    font-weight: 500;
+  }
+
+  /* ---------- Things you press and fill in ---------- */
+  :is(.entry, .finder, .found) button,
+  .record-list > .more,
+  .history summary,
+  .row-button {
+    min-height: var(--tap);
+    padding: 0.25rem 0.85rem;
+    background: var(--paper);
+    border: 1px solid #aeb8c4;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .row-button {
+    min-height: calc(var(--tap) - 0.4rem);
+    margin-block: -0.2rem;
+  }
+  .entry button.primary {
+    background: var(--course);
+    border-color: var(--course);
+  }
+  .entry button.primary:hover:enabled {
+    background: #13428a;
+  }
+  .entry button.danger {
+    background: var(--alert);
+    border-color: var(--alert);
+  }
+  :is(.entry, .finder) label,
+  .entry legend {
+    margin-bottom: 0.2rem;
+    font-weight: 600;
+  }
+  :is(.entry, .finder) :is(select, input) {
+    min-height: var(--tap);
+    padding: 0.25rem 0.6rem;
+    border: 1px solid #aeb8c4;
+    border-radius: 4px;
+    font-size: inherit;
+  }
+  .entry [aria-invalid='true'] {
+    border-color: var(--alert);
+  }
+  .entry form,
+  .note-card {
+    padding: 1rem;
+    border-radius: 4px;
+  }
+  .entry form,
+  .entry .fields {
+    gap: 0.8rem;
+  }
+  .entry .call {
+    gap: 0.6rem;
+    padding-top: 0.8rem;
+  }
+  .entry .call legend {
+    font-family: inherit;
+  }
+  .entry .choices label {
+    min-height: var(--tap);
+    padding: 0.25rem 0.6rem;
+    border: 1px solid #aeb8c4;
+    border-radius: 4px;
+  }
+  .entry .choices label:not(:has(:checked)) {
+    font-weight: 400;
+  }
+  .entry .choices input {
+    width: 1rem;
+    height: 1rem;
+    min-height: 0;
+    accent-color: var(--course);
+  }
+  .entry .choices label:has(:checked) {
+    background: #e7effb;
+    border-color: var(--course);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .entry .password input {
+    border-radius: 4px 0 0 4px;
+  }
+  .entry .password button {
+    padding-inline: 0;
+    border-left: 0;
+    border-radius: 0 4px 4px 0;
+  }
+  .entry .hint,
+  .as-of {
+    font-size: 0.8125rem;
+  }
+  .entry {
+    margin-top: 0.8rem;
+  }
+
+  /* ---------- Tables ---------- */
+  .register {
+    background: var(--paper);
+    border: var(--rule);
+    border-radius: 4px;
+  }
+  .register :is(th, td) {
+    padding: 0.4rem 1.2rem 0.4rem 0;
+  }
+  .register :is(th, td):first-child {
+    padding-left: 0.75rem;
+  }
+  .register thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    padding-block: 0.4rem;
+    background: #eaeef2;
+    border-bottom: var(--rule);
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .register thead th:has(> button) {
+    padding-block: 0;
+  }
+  .register th > button {
+    min-height: var(--tap);
+  }
+  .register tbody th {
+    font-size: inherit;
+    font-weight: 600;
+  }
+  .register tbody tr {
+    border-bottom: 1px solid #e6eaee;
+  }
+  .register tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .register tbody tr:hover {
+    background: #f1f6fd;
+  }
+  .register a {
+    margin-block: -0.4rem;
+    padding-block: 0.4rem;
+  }
+  :is(.register, .facts) a {
+    color: var(--course);
+    text-decoration: none;
+  }
+  :is(.register, .facts) a:hover {
+    text-decoration: underline;
+  }
+  .history li + li {
+    margin-top: 0;
+  }
+  .status {
+    display: inline-block;
+    padding: 0.05rem 0.5rem;
+    background: #e8ebef;
+    border-radius: 3px;
+    color: #3c4754;
+    font-size: 0.8125rem;
+    font-weight: 600;
+  }
+  .status.live {
+    background: #dfeafb;
+    color: #17488f;
+  }
+  .status:is([data-status='IN_SERVICE'], [data-status='COMPLETED'], [data-status='DELIVERED']) {
+    background: #dff1e5;
+    color: #1c5b34;
+  }
+  .status[data-status='UNDER_MAINTENANCE'] {
+    background: #fbecd0;
+    color: #744a00;
+  }
+
+  /* ---------- Search and filters ---------- */
+  .finder,
+  .finder .filters {
+    gap: 0.6rem;
+  }
+  .finder .filters > div {
+    flex-basis: 10rem;
+  }
+  .found {
+    min-height: var(--tap);
+    margin-block: 0.4rem;
+    font-weight: 500;
+  }
+
+  /* ---------- Overview and detail pages ---------- */
+  .counts {
+    margin-top: 0.8rem;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .counts > div {
+    padding: 0.5rem 0.9rem;
+  }
+  .counts dd {
+    font:
+      650 1.5rem/1.2 system-ui,
+      sans-serif;
+    letter-spacing: 0;
+  }
+  .facts {
+    gap: 0.5rem 2.2rem;
+    margin-top: 0.7rem;
+    padding: 0.7rem 0.9rem;
+    background: var(--paper);
+    border: var(--rule);
+    border-radius: 4px;
+  }
+  .facts dt {
+    font-size: 0.8125rem;
+  }
+  .facts dd {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .detail {
+    margin-top: 1rem;
+  }
+  .detail + .related,
+  .related + .related,
+  .entry + .related,
+  .detail > div + .route {
+    margin-top: 1.4rem;
+  }
+  .related h2 {
+    margin-bottom: 0.4rem;
+    font:
+      650 1rem/1.3 system-ui,
+      sans-serif;
+    letter-spacing: 0;
+  }
+  .route {
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .route figcaption {
+    padding: 0.5rem 0.75rem;
+  }
+  .route figcaption b {
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .route figcaption span {
+    font-size: 0.8125rem;
+  }
+
+  /* ---------- Map ---------- */
+  .chart-tools {
+    border: 1px solid #aeb8c4;
+    border-radius: 4px;
+  }
+  .chart-tools button {
+    min-height: var(--tap);
+    font-weight: 600;
+  }
+  .chart-tools button + button {
+    border-color: var(--line);
+  }
+  .chart-key {
+    position: absolute;
+    bottom: 1.8rem;
+    left: 0.7rem;
+    display: flex;
+    gap: 0.9rem;
+    padding: 0.25rem 0.6rem;
+    background: var(--paper);
+    border: var(--rule);
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    pointer-events: none;
+  }
+  .chart-key span::before {
+    content: '';
+    display: inline-block;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-right: 0.35rem;
+    background: var(--mark);
+    clip-path: polygon(50% 0, 100% 100%, 50% 80%, 0 100%);
+  }
+  /* The same colours as the marks in lib/draw-chart.ts. */
+  .chart-key .sea {
+    --mark: #1a56b0;
+  }
+  .chart-key .port {
+    --mark: #5b6776;
+  }
+  .chart-key .late {
+    --mark: #c0261b;
+  }
+  .timeline {
+    padding-block: 0.5rem;
+  }
+  .timeline label {
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+  .timeline button {
+    min-height: var(--tap);
+    padding-block: 0.2rem;
+    border: 1px solid #aeb8c4;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+  .timeline button:first-child {
+    background: var(--course);
+    border-color: var(--course);
+  }
+  .fleet-list li {
+    border-bottom: 1px solid #e6eaee;
+  }
+  .fleet-list button {
+    padding-block: 0.45rem;
+    border-left-width: 3px;
+  }
+  .fleet-list button b {
+    font-weight: 600;
+  }
+  .fleet-list button[aria-pressed='true'] {
+    background: #f1f6fd;
+  }
+  .fleet-list li a {
+    border-left-width: 3px;
+    background: #f1f6fd;
+    font-weight: 600;
+  }
+  .fleet-list p {
+    font-size: 0.8125rem;
+  }
+}
+
+[data-theme='work'] .sheet {
+  padding: 0 var(--edge) 2rem;
+  border: 0;
+
+  .intro {
+    margin-top: 0.15rem;
+    color: var(--soft);
+  }
+  .back {
+    margin-top: 0.6rem;
+    padding: 0.3rem 0;
+    color: var(--course);
+  }
+  .back + h1 {
+    margin-top: 0.1rem;
+  }
+  h1 + .as-of {
+    margin-top: 0.15rem;
+  }
+  > :is(.record-list, .note-card) {
+    margin-top: 0.8rem;
+  }
+  .as-of {
+    margin-top: 0.8rem;
+  }
+}
+
+[data-theme='work'] .fleet {
+  > .bar {
+    margin-inline: 0;
+  }
+  h1 {
+    margin: 0;
+    padding: 0.8rem var(--edge) 0.6rem;
+  }
+}
+@media (min-width: 861px) {
+  [data-theme='work'] .fleet {
+    grid-template: auto auto minmax(0, 1fr) auto / 20rem minmax(0, 1fr);
+
+    > :is(.bar, .timeline) {
+      grid-column: 1 / -1;
+    }
+    > .chart {
+      grid-area: 2 / 2 / 4 / 3;
+      border-left: var(--rule);
+    }
+    h1 {
+      grid-area: 2 / 1;
+      background: var(--paper);
+      border-bottom: var(--rule);
+    }
+    .fleet-list {
+      grid-area: 3 / 1;
+      align-self: stretch;
+      width: auto;
+      max-height: none;
+      margin: 0;
+      border: 0;
+      font-size: inherit;
+    }
+  }
+}
+
+@media (min-width: 1100px) {
+  [data-theme='work'] .sheet .detail.with-chart > .route {
+    margin: 0;
+  }
+}
+
+/* Fingers and gloves need more room than a mouse, and iPhones zoom in on small type in fields. */
+@media (pointer: coarse) {
+  [data-theme='work'] :is(.sheet, .fleet) {
+    --tap: 2.9rem;
+    font-size: 0.95rem;
+
+    .register :is(th, td) {
+      padding-block: 0.7rem;
+    }
+    .register a {
+      margin-block: -0.7rem;
+      padding-block: 0.7rem;
+    }
+    .theme-switch {
+      min-height: 2.75rem;
+    }
+    .row-button {
+      min-height: 2.75rem;
+    }
+    :is(.entry, .finder) :is(select, input) {
+      font-size: 1rem;
+    }
+  }
+}
+
+/* On phones each record is a small card, with two facts on a line. */
+@container (width < 700px) {
+  [data-theme='work'] .sheet .register {
+    tbody tr {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.3rem 1rem;
+      padding: 0.7rem 0.75rem;
+      border-top: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+    :is(th, td),
+    :is(th, td):first-child {
+      padding: 0;
+    }
+    tbody th {
+      grid-column: 1 / -1;
+      font-size: 1rem;
+    }
+    td {
+      display: block;
+      overflow-wrap: anywhere;
+    }
+    td::before {
+      display: block;
+      font-size: 0.8125rem;
+      line-height: 1.3;
+    }
+  }
+  [data-theme='work'] .sheet .history .register td:last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  [data-theme='work'] :is(.sheet, .fleet) {
+    > .bar {
+      padding-block: 0.3rem;
+    }
+    .bar nav a {
+      min-height: 2.75rem;
+      padding: 0 0.3rem;
+    }
+  }
+}

@@ -58,11 +58,15 @@ Edit e.g. `apps/web/app/vessels/page.tsx`, save, look at http://localhost:3000/v
 ### 5b. An API change
 Edit e.g. files under `apps/api/src/vessels/`, save. Then test the endpoint any of these ways:
 - **Swagger UI** (easiest): http://localhost:3001/docs → find the route → **"Try it out"** → **Execute**.
-- **Browser** for a `GET`: open http://localhost:3001/vessels.
+- **Browser** for a `GET`: sign in at http://localhost:3000, then open http://localhost:3000/api/vessels.
 - **curl** from a terminal:
   ```bash
-  curl http://localhost:3001/vessels
-  curl -X POST http://localhost:3001/vessels \
+  # Sign in first: the session is kept in cookies.txt. Delete that file when you are done.
+  curl -c cookies.txt http://localhost:3001/auth/login \
+    -H "content-type: application/json" \
+    -d '{"email":"you@example.com","password":"your password"}'
+  curl -b cookies.txt http://localhost:3001/vessels
+  curl -b cookies.txt -X POST http://localhost:3001/vessels \
     -H "content-type: application/json" \
     -d '{"imo":"9876543","name":"My Ship"}'
   ```

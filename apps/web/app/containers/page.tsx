@@ -1,66 +1,28 @@
-import Link from 'next/link';
-import { getList, isDemo } from '@/lib/api';
+import { AddContainer } from '@/components/ContainerForms';
+import { ListPage } from '@/components/ListPage';
+import { ContainerList } from '@/components/RecordList';
+import { getList, permissions } from '@/lib/read';
+import type { Container, Port, Vessel } from '@/lib/types';
 
-// A server component that fetches containers from the API and lists them.
-
-// The shape of one container, as returned by GET /containers (vessel & port are included).
-type Container = {
-  id: string;
-  isoNumber: string;
-  type: string;
-  ownerCode: string | null;
-  status: string;
-  vessel: { name: string } | null;
-  currentPort: { name: string; locode: string } | null;
-};
+export const metadata = { title: 'Containers | Meridian' };
 
 export default async function ContainersPage() {
-  const { items: containers, error } = await getList<Container>('containers');
-
+  const [containers, vessels, ports] = await Promise.all([
+    getList<Container>('containers'),
+    getList<Vessel>('vessels'),
+    getList<Port>('ports'),
+  ]);
+  const can = await permissions();
   return (
-    <main className="mx-auto max-w-4xl px-6 py-12">
-      <Link href="/" className="text-sm text-blue-deep hover:underline">
-        &larr; Home
-      </Link>
-      <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-navy">Containers</h1>
-      <p className="mt-1 text-slate-600">Containers and where they are, {isDemo ? 'from the sample data' : 'served live from the API'}.</p>
-
-      {error ? (
-        <p className="mt-8 rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-800">
-          {error}
-        </p>
-      ) : containers.length === 0 ? (
-        <p className="mt-8 text-slate-500">No containers yet. Run <code>npm run db:seed</code>.</p>
-      ) : (
-        <div className="mt-6 overflow-x-auto rounded-xl border border-slate-200">
-          <table className="w-full text-left text-sm">
-            <thead className="bg-slate-50 text-slate-500">
-              <tr>
-                <th className="px-4 py-3 font-semibold">ISO number</th>
-                <th className="px-4 py-3 font-semibold">Type</th>
-                <th className="px-4 py-3 font-semibold">Owner</th>
-                <th className="px-4 py-3 font-semibold">Status</th>
-                <th className="px-4 py-3 font-semibold">Vessel</th>
-                <th className="px-4 py-3 font-semibold">Port</th>
-              </tr>
-            </thead>
-            <tbody>
-              {containers.map((c) => (
-                <tr key={c.id} className="border-t border-slate-100">
-                  <td className="px-4 py-3 font-mono font-medium text-navy">{c.isoNumber}</td>
-                  <td className="px-4 py-3">{c.type.replace(/_/g, ' ')}</td>
-                  <td className="px-4 py-3 font-mono text-slate-600">{c.ownerCode ?? '—'}</td>
-                  <td className="px-4 py-3">{c.status.replace(/_/g, ' ')}</td>
-                  <td className="px-4 py-3">{c.vessel?.name ?? '—'}</td>
-                  <td className="px-4 py-3">
-                    {c.currentPort ? `${c.currentPort.name} (${c.currentPort.locode})` : '—'}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </main>
+    <ListPage
+      isEmpty={containers.items.length === 0}
+      error={containers.error}
+      path="/containers"
+      title="Containers"
+      intro="Each container, its status, and the vessel or port it is assigned to."
+      action={can.edit && <AddContainer vessels={vessels.items} ports={ports.items} />}
+    >
+      <ContainerList items={containers.items} />
+    </ListPage>
   );
 }

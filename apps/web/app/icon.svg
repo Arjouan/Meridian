@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="4 9 56 56">
+  <!-- The logo's wave, cropped and a little thicker to stay clear in a browser tab. -->
+  <style>
+    .wave { stroke: #15294C }
+    .pennant { fill: #15294C }
+    .course { stroke: #A3195B }
+    @media (prefers-color-scheme: dark) {
+      .wave { stroke: #FFFFFF }
+      .pennant { fill: #FFFFFF }
+      .course { stroke: #EE7DB1 }
+    }
+  </style>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="6.5">
+    <path class="wave" d="M9 41 C 17 30, 26 30, 32 40 C 38 50, 47 50, 55 40"/>
+    <path class="course" d="M33 28 C 41 21, 50 22, 56 29"/>
+  </g>
+  <path class="pennant" d="M26 44 Q 32 58 38 44 Z"/>
+</svg>

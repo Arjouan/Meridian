@@ -6,7 +6,7 @@ import { AppModule } from './app.module';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  app.enableCors();
+  // No CORS: browsers reach the API through the web app's own address (see apps/web/next.config.mjs).
 
   // Validate every request body against its DTO; strip unknown fields; coerce types.
   app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
@@ -15,6 +15,8 @@ async function bootstrap() {
     .setTitle('Maritime Logistics API')
     .setDescription('Vessels, containers, ports, voyages, tracking and emissions.')
     .setVersion('0.1.0')
+    // Relative to the page: it works at /docs on the API and at /api/docs in the web app.
+    .addServer('./')
     .build();
   SwaggerModule.setup('docs', app, SwaggerModule.createDocument(app, config));
 

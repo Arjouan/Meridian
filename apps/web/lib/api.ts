@@ -1,22 +1,33 @@
-import { unstable_noStore as noStore } from 'next/cache';
-import { demoData } from './demo-data';
+export type Resource = 'vessels' | 'ports' | 'containers' | 'voyages';
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3001';
+const UNREACHABLE =
+  'Could not reach the API. Nothing is lost here: check the connection and try again.';
 
-// The public demo is a static copy of the site: it shows the sample data and has no API behind it.
-export const isDemo = process.env.NEXT_PUBLIC_DEMO === '1';
-
-type Resource = 'vessels' | 'ports' | 'containers' | 'voyages';
-
-/** Lists a resource from the API, fresh on every request. */
-export async function getList<T>(resource: Resource): Promise<{ items: T[]; error?: string }> {
-  if (isDemo) return { items: demoData[resource] as unknown as T[] };
-  noStore();
+/** Changes something from the browser. Gives back what the API answered, or what went wrong. */
+export async function send<T>(
+  method: 'POST' | 'PATCH' | 'DELETE',
+  path: string,
+  body?: object,
+): Promise<{ item?: T; error?: string }> {
   try {
-    const res = await fetch(`${API_URL}/${resource}`, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`API responded ${res.status}`);
-    return { items: await res.json() };
+    const res = await fetch(`/api/${path}`, {
+      method,
+      headers: body && { 'Content-Type': 'application/json' },
+      body: body && JSON.stringify(body),
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (res.ok) return { item: await res.json() };
+    if (res.status === 401 && path !== 'auth/login') {
+      return {
+        error:
+          'Not saved. Your session is over. Sign in again in another tab, then try again here.',
+      };
+    }
+    const answer = await res.json().catch(() => null);
+    // Without an answer of its own, the API is down and the web app speaks for it.
+    if (!answer) return { error: UNREACHABLE };
+    return { error: `Not saved. ${[answer.message].flat().join('. ')}.` };
   } catch {
-    return { items: [], error: 'Could not reach the API. Is it running on :3001?' };
+    return { error: UNREACHABLE };
   }
 }

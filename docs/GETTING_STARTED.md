@@ -65,6 +65,7 @@ npm install
 ```bash
 npm run db:generate     # generate the Prisma client
 npm run db:migrate      # create tables from prisma/schema.prisma
+npm run admin           # create the first administrator; shows a temporary password
 ```
 
 ## 6. Run the app

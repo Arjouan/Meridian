@@ -9,7 +9,12 @@ if [ ! -f .env ]; then
 fi
 
 echo "==> Ensuring databases are up (docker compose up -d)"
-docker compose up -d
+docker compose up -d --wait
+
+echo "==> Updating the database schema"
+npm run db:generate
+npm run db:deploy
+npm run admin -- --if-none
 
 echo "==> Starting API + web (npm run dev)"
 echo "    Web  : http://localhost:3000"

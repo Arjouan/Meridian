@@ -1,8 +1,10 @@
 import * as sample from '../../../prisma/sample-data';
 
 // The sample data in the shape the API returns it: linked records included, lists in the API's order.
-const port = (locode: string | null) => sample.ports.find((p) => p.locode === locode) ?? null;
-const vessel = (imo: string | null) => sample.vessels.find((v) => v.imo === imo) ?? null;
+const vessels = sample.vessels.map((v) => ({ id: v.imo, ...v }));
+const ports = sample.ports.map((p) => ({ id: p.locode, ...p }));
+const port = (locode: string | null) => ports.find((p) => p.locode === locode) ?? null;
+const vessel = (imo: string | null) => vessels.find((v) => v.imo === imo) ?? null;
 
 const by =
   <K extends string>(key: K) =>
@@ -10,8 +12,8 @@ const by =
     a[key].localeCompare(b[key]);
 
 export const demoData = {
-  vessels: sample.vessels.map((v) => ({ id: v.imo, ...v })).sort(by('name')),
-  ports: sample.ports.map((p) => ({ id: p.locode, ...p })).sort(by('name')),
+  vessels: [...vessels].sort(by('name')),
+  ports: [...ports].sort(by('name')),
   containers: sample.containers
     .map((c) => ({
       id: c.isoNumber,
