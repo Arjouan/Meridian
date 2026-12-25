@@ -75,6 +75,7 @@ and this project aims to follow [Semantic Versioning](https://semver.org/).
 - **Work view:** a second look for the whole app, with small titles, dense tables, statuses in colour and ships as
   arrows. Red is only used for problems. The app opens in it, and the demo in
   the chart view. The button in the top bar switches, and the browser remembers it. The
+  demo's first page opens either one. The
   map's list now also says how late each voyage is, in both looks.
 - **Change history:** every record's page shows who added, changed or deleted it, when, and the values before
   and after. A change and its line are saved in one transaction. `GET /<records>/:id/history` gives the latest

@@ -43,7 +43,7 @@ late. Container tracking is next.
 - **Voyages with ordered port calls:** a voyage and all its stops are saved in one request.
 - **Checked input:** requests are validated, and a container that points to an unknown vessel or port gets a clear 400 error.
 - **Accounts and roles:** everyone signs in. A viewer sees everything, an editor also adds and changes records, a manager also deletes them, and an administrator also manages accounts. The API checks every request.
-- **Two looks:** the chart view is a nautical chart, the work view is plain and dense, with ships as arrows and red only for late ones. A button in the top bar switches between them, and each device remembers its choice. The app opens in the work view, the demo in the chart view.
+- **Two looks:** the chart view is a nautical chart, the work view is plain and dense, with ships as arrows and red only for late ones. A button in the top bar switches between them, and each device remembers its choice. The app opens in the work view, and the demo's first page lets you open either.
 - **Change history:** each vessel, container, voyage and port shows who changed what and when, also after it is deleted.
 - **Operations overview:** the first screen shows what is late, arriving next and at sea. It refreshes every minute, and keeps the last data on screen if the connection drops.
 - **Web pages:** a world map of the fleet that moves, zooms and has a date slider, and a list and a detail page for each kind of record. They are served live from the API. Every record can be added, edited and deleted on the web.
